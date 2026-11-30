@@ -58,7 +58,7 @@ header .brand{font-weight:500;letter-spacing:.1px}
 .cue{position:absolute;bottom:22px;left:50%;translate:-50% 0;opacity:.5;animation:bob 2.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
 /* intro */
-.intro{min-height:120svh;display:grid;place-items:center;padding:120px 20px;position:relative}
+.intro{min-height:100svh;display:grid;place-items:center;padding:120px 20px;position:relative}
 .intro-in{width:min(560px,92vw);position:relative;z-index:2}
 .intro h2{margin:0 0 22px}
 .w{opacity:.14;transition:opacity .35s}
@@ -151,17 +151,6 @@ footer{background:var(--dark);color:#fff;padding:90px 20px 26px;position:relativ
   <a class="t11 r fade clock" style="animation-delay:.2s" href="mailto:ammilyprain@gmail.com" aria-label="Contact me (ammilyprain@gmail.com)"><span class="ck-a"><span class="bkk">Bangkok </span><b id="clk">--:--</b></span><span class="ck-b">Contact me</span></a>
 </header>
 
-<section class="hero" id="top">
-  <div class="hero-in">
-    <h1 class="t165 nar fade" style="animation-delay:.15s">Graphic and UX Designer</h1>
-    <div class="reel" id="reel"></div>
-    <div class="feat t11 fade" style="animation-delay:.9s">
-      <span>Work across</span><b>Branding</b><b>UX / UI</b><b>Print</b><b>Campaign</b>
-    </div>
-  </div>
-  <svg class="cue" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="#fff" stroke-width="1.2"/></svg>
-</section>
-
 <section class="intro" id="info">
   <div class="intro-in">
     <h2 class="t40 nar" id="say">I'm a designer always experimenting with something new, curious about tech, craft and function.</h2>
@@ -226,7 +215,7 @@ const slides=[
  `<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#22314a"/><g fill="#3d5478">${Array.from({length:6},(_,i)=>`<rect x="${40+i*55}" y="${150-(i%3)*22}" width="42" height="${110+(i%3)*22}"/>`).join('')}</g><g fill="#f2c14e">${Array.from({length:12},(_,i)=>`<rect x="${48+(i%6)*55}" y="${170+Math.floor(i/6)*30}" width="10" height="10"/>`).join('')}</g><rect x="0" y="260" width="400" height="40" fill="#141e30"/><circle cx="330" cy="60" r="22" fill="#f2c14e"/></svg>`,
  `<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#efe4c8"/><g fill="none" stroke="#a8742a" stroke-width="2">${Array.from({length:7},(_,i)=>`<circle cx="200" cy="150" r="${20+i*16}" opacity="${1-i*.11}"/>`).join('')}</g><path d="M200 80 C230 110 230 190 200 220 C170 190 170 110 200 80z" fill="#a8742a"/><circle cx="200" cy="150" r="10" fill="#efe4c8"/></svg>`
 ];
-const reel=$('#reel');
+const reel=$('#reel')||document.createElement('div');
 reel.innerHTML=slides.map((s,i)=>`<div class="slide${i?'':' on'}">${s}</div>`).join('');
 let si=0;
 setInterval(()=>{const a=reel.children;a[si].classList.remove('on');si=(si+1)%a.length;a[si].classList.add('on')},2600);
@@ -241,7 +230,7 @@ addEventListener('pointermove',e=>{
 const say=$('#say');
 const words=say.textContent.trim().split(' ');
 say.innerHTML=words.map((w,i)=>`<span class="w">${w}</span> `).join('');
-const ws=[...say.querySelectorAll('.w')];
+const ws=[...say.querySelectorAll('.w')];const sayT0=performance.now();
 
 /* ---------- work cards ---------- */
 const work=[
@@ -309,7 +298,7 @@ function frame(){
   const vh=innerHeight,vw=innerWidth;
   /* word reveal */
   const r=say.getBoundingClientRect();
-  const p=clamp((vh*.85-r.top)/(vh*.6));
+  const p=Math.max(clamp((vh*.85-r.top)/(vh*.6)),reduce?1:clamp((performance.now()-sayT0-400)/1600));
   const lit=Math.floor(p*(ws.length+1));
   ws.forEach((w,i)=>w.classList.toggle('lit',i<lit));
   badge.style.transform=`rotate(${cur*.12}deg)`;
