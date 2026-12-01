@@ -139,7 +139,7 @@ footer{background:var(--dark);color:#fff;padding:90px 20px 26px;position:relativ
 }
 @media(max-width:420px){header .bkk{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reel{opacity:1;filter:none;transform:none}.card{opacity:1;transform:none}.w{opacity:1}.pen{opacity:1;transform:none}}
-.pinfo{left:50%;right:auto;bottom:clamp(20px,6vh,56px);width:min(560px,88vw);max-width:none;text-align:center;transform:translate(-50%,16px)}.pinfo.on{transform:translate(-50%,0)}.nk-v{display:block;width:100%;height:100%;object-fit:cover;border-radius:5.4% / 4%}</style>
+.pinfo{left:50%;right:auto;bottom:clamp(20px,6vh,56px);width:min(560px,88vw);max-width:none;text-align:center;transform:translate(-50%,16px)}.pinfo.on{transform:translate(-50%,0)}.nk-v{display:block;width:100%;height:100%;object-fit:cover;border-radius:5.4% / 4%}.plate-bg{position:absolute;inset:0;background:#000 url(/assets/siamburi/hero@2x.webp) center 62%/cover no-repeat;opacity:0;pointer-events:none}</style>
 </head>
 <body>
 
@@ -167,7 +167,7 @@ footer{background:var(--dark);color:#fff;padding:90px 20px 26px;position:relativ
 <section class="press" id="press">
   <div class="stick">
     <div class="plate" id="plate">
-      <div class="nk" id="nk"><img class="nk-v" src="/assets/siamburi.webp?v=2" alt="Siamburi website on a laptop resting on dark rocks against a sunset-orange sky" width="605" height="829"></div>
+      <div class="plate-bg" id="pbg" aria-hidden="true"></div><div class="nk" id="nk"><img class="nk-v" src="/assets/siamburi.webp?v=2" alt="Siamburi website on a laptop resting on dark rocks against a sunset-orange sky" width="605" height="829"></div>
       <div class="pinfo" id="pcap">
         <h3 class="t40 nar">Siamburi Travel Tour</h3>
         <p class="t14">Re-branding and website redesign that moves a Thai tour operator from phone and LINE sales to booking online.</p>
@@ -309,8 +309,8 @@ function frame(){
   const ratio=829/605,w0=Math.min(420,vw*.72,vh*.78/ratio),h0=w0*ratio;
   const pw=lerp(w0,vw,e),ph=lerp(h0,vh,e);
   plate.style.width=pw+'px';plate.style.height=ph+'px';plate.style.borderRadius=lerp(8,0,e)+'px';
-  const ch=Math.min(lerp(h0,ph*.6,e),pw*.84*ratio),cw=ch/ratio;
-  nk.style.width=cw+'px';nk.style.height=ch+'px';nk.style.transform=`translate(-50%,-50%) translate(0,${-e*vh*.08}px)`;
+  const ch=Math.min(lerp(h0,ph*.6,e),pw*lerp(1,.84,e)*ratio),cw=ch/ratio;
+  nk.style.width=cw+'px';nk.style.opacity=String(1-clamp((e-.12)/.3));document.getElementById('pbg').style.opacity=String(clamp((e-.04)/.3));nk.style.height=ch+'px';nk.style.transform=`translate(-50%,-50%) translate(0,${-e*vh*.08}px)`;
   const now=performance.now()/1000;
   pm.x=lerp(pm.x,pm.tx,.08);pm.y=lerp(pm.y,pm.ty,.08);
   layers.forEach(l=>{
