@@ -139,7 +139,7 @@ footer{background:var(--dark);color:#fff;padding:90px 20px 26px;position:relativ
 }
 @media(max-width:420px){header .bkk{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reel{opacity:1;filter:none;transform:none}.card{opacity:1;transform:none}.w{opacity:1}.pen{opacity:1;transform:none}}
-.pinfo{left:50%;right:auto;bottom:clamp(20px,6vh,56px);width:min(560px,88vw);max-width:none;text-align:center;transform:translate(-50%,16px)}.pinfo.on{transform:translate(-50%,0)}.nk-v{display:block;width:100%;height:100%;object-fit:cover;border-radius:5.12% / 3.74%}</style>
+.pinfo{left:50%;right:auto;bottom:clamp(20px,6vh,56px);width:min(560px,88vw);max-width:none;text-align:center;transform:translate(-50%,16px)}.pinfo.on{transform:translate(-50%,0)}.nk-v{display:block;width:100%;height:100%;object-fit:cover;border-radius:4.2% / 3.1%}</style>
 </head>
 <body>
 
@@ -167,11 +167,11 @@ footer{background:var(--dark);color:#fff;padding:90px 20px 26px;position:relativ
 <section class="press" id="press">
   <div class="stick">
     <div class="plate" id="plate">
-      <div class="nk" id="nk"><video class="nk-v" src="/assets/ai-card-lines.mp4" poster="/assets/ai-card-poster.jpg" autoplay muted loop playsinline aria-label="AI Spend Tracker: blue lights running into a pill labelled AI Spend Tracker"></video></div>
+      <div class="nk" id="nk"><img class="nk-v" src="/assets/siamburi.webp?v=2" alt="Siamburi website on a laptop resting on dark rocks against a sunset-orange sky" width="605" height="829"></div>
       <div class="pinfo" id="pcap">
-        <h3 class="t40 nar">AI Spend Tracker</h3>
-        <p class="t14">A concept app that shows who paid, which card and where the money went when AI agents shop for you.</p>
-        <a class="t14" href="/work/ai-spend-tracker/">View project</a>
+        <h3 class="t40 nar">Siamburi Travel Tour</h3>
+        <p class="t14">Re-branding and website redesign that moves a Thai tour operator from phone and LINE sales to booking online.</p>
+        <a class="t14" href="/work/siamburi/">View project</a>
       </div>
     </div>
   </div>
@@ -302,7 +302,7 @@ function frame(){
   const lit=Math.floor(p*(ws.length+1));
   ws.forEach((w,i)=>w.classList.toggle('lit',i<lit));
   badge.style.transform=`rotate(${cur*.12}deg)`;
-  /* plate expansion: AI Spend Tracker card */
+  /* plate expansion: Siamburi card */
   const pr=press.getBoundingClientRect();
   const q=clamp(-pr.top/(pr.height-vh));
   const e=1-Math.pow(1-clamp(q/0.6),3);
