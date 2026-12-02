@@ -117,25 +117,24 @@ const requestedHash=location.hash;render();if(requestedHash==='#info')document.q
 </script><script>{const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});const t=()=>{const [h,m,s]=f.format(new Date()).split(':');document.querySelectorAll('.ap-clk').forEach(c=>c.innerHTML=h+'<i style="font-style:normal;opacity:'+(+s%2?.25:1)+'">:</i>'+m)};t();setInterval(t,1000)}</script><script>{const hd=document.querySelector('.ap-hd'),tone=document.body.dataset.heroTone||'light';const upd=()=>{const solid=scrollY>Math.max(120,innerHeight*.7);hd.classList.toggle('solid',solid);hd.classList.toggle('on-dark',!solid&&tone==='dark')};addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()}</script><style id="idx-anim-css">.art .ia{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity var(--f,300ms) ease-out}.art .ia.on{opacity:1}.art video.ia-v{width:100%;height:100%;object-fit:cover;display:block}@media(prefers-reduced-motion:reduce){.art .ia{transition:none}}</style>
 <script id="idx-anim">(()=>{
 // Card motion copied from the Figma prototype: [frame, wait ms before it, fade ms]
-const G=1022,A={
-'297-2927':{n:4,t:'hover',loop:1,s:[[1,0,G],[2,500,G],[3,500,G],[0,800,G]]},
-'297-3375':{n:3,t:'hover',loop:1,s:[[1,0,300],[2,800,300],[0,800,300]]},
-'297-3381':{n:3,t:'hover',loop:1,s:[[1,0,G],[2,800,300],[0,800,300]]},
-'297-3391':{n:5,t:'hover',loop:1,s:[[1,0,G],[2,500,G],[3,800,G],[4,800,G],[0,800,G]]},
-'297-4013':{n:2,t:'hover',loop:1,s:[[1,0,300],[0,800,300]]},
-'297-3197':{n:2,t:'hover',loop:0,s:[[1,0,300]]},
-'297-3373':{n:2,t:'auto',loop:1,s:[[1,800,960],[0,800,960]]}};
+const H=1800,F=1200,A={
+'297-2927':{n:4,s:[[1,H,F],[2,H,F],[3,H,F],[0,H,F]]},
+'297-3375':{n:3,s:[[1,H,F],[2,H,F],[0,H,F]]},
+'297-3381':{n:3,s:[[1,H,F],[2,H,F],[0,H,F]]},
+'297-3391':{n:5,s:[[1,H,F],[2,H,F],[3,H,F],[4,H,F],[0,H,F]]},
+'297-4013':{n:2,s:[[1,H,F],[0,H,F]]},
+'297-3197':{n:2,s:[[1,H,F],[0,H,F]]},
+'297-3373':{n:2,s:[[1,H,F],[0,H,F]]}};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,HOV=matchMedia('(hover:hover)').matches;
 function setup(img){const id=(img.getAttribute('src')||'').match(/\/assets\/([\w-]+)\.webp/);if(!id)return;const k=id[1],a=img.closest('.art');if(!a||a.dataset.ia)return;
- if(k==='297-3407'){a.dataset.ia=1;const v=document.createElement('video');v.className='ia-v';v.src='/assets/idx/297-3407.mp4';v.poster=img.src;v.muted=v.loop=v.autoplay=v.playsInline=true;v.setAttribute('aria-label',img.alt||'');img.replaceWith(v);if(RM)v.pause();return}
+ if(k==='297-3407'){a.dataset.ia=1;const v=document.createElement('video');v.className='ia-v';v.src='/assets/idx/297-3407.mp4';v.poster=img.src;v.muted=v.loop=v.autoplay=v.playsInline=true;v.setAttribute('aria-label',img.alt||'');img.replaceWith(v);a.style.aspectRatio='1244/700';a.style.overflow='hidden';a.style.background='#0029b3';if(RM)v.pause();return}
  const c=A[k];if(!c||RM)return;a.dataset.ia=1;const L=[null];
  for(let i=1;i<c.n;i++){const o=document.createElement('img');o.className='ia';o.alt='';o.setAttribute('aria-hidden','true');o.loading='lazy';o.decoding='async';o.src='/assets/idx/'+k+'-'+i+'.webp';a.appendChild(o);L.push(o)}
  let tm=null,run=false,cur=0;
  const show=(f,ms)=>{L.forEach((o,i)=>{if(!o)return;o.style.setProperty('--f',ms+'ms');o.classList.toggle('on',i===f)});cur=f};
- const step=i=>{if(!run)return;if(i>=c.s.length){if(!c.loop)return;i=0}const [f,w,ms]=c.s[i];tm=setTimeout(()=>{show(f,ms);step(i+1)},w)};
- const start=()=>{if(run)return;run=true;step(0)},stop=()=>{run=false;clearTimeout(tm);show(0,300)};
- if(c.t==='hover'&&HOV){a.addEventListener('mouseenter',start);a.addEventListener('mouseleave',stop);a.addEventListener('focus',start);a.addEventListener('blur',stop)}
- else new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting?start():stop()),{threshold:.5}).observe(a)}
+ const step=i=>{if(!run)return;if(i>=c.s.length)i=0;const [f,w,ms]=c.s[i];tm=setTimeout(()=>{show(f,ms);step(i+1)},w)};
+ const start=()=>{if(run)return;run=true;step(0)},stop=()=>{run=false;clearTimeout(tm)};
+ new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting?start():stop()),{threshold:.2}).observe(a)}
 const scan=()=>document.querySelectorAll('.art img').forEach(setup);
 scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
 })();</script></body></html>
