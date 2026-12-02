@@ -1,0 +1,44 @@
+{
+  "artboards": [
+    {
+      "file": "Home.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Home",
+      "is_interactive": true
+    },
+    {
+      "file": "Flow.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Flow",
+      "is_interactive": true
+    },
+    {
+      "file": "Graph.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Graph",
+      "is_interactive": true
+    },
+    {
+      "file": "Settings.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Settings",
+      "is_interactive": true
+    }
+  ],
+  "launch": {
+    "view": "focused",
+    "file": "Home.dc.html"
+  }
+}
