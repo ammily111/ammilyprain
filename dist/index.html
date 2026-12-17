@@ -76,7 +76,7 @@ header .brand{font-weight:500;letter-spacing:.1px}
 /* sticky expanding plate */
 .press{height:260svh;position:relative}
 .stick{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
-.plate{position:relative;overflow:hidden;background:#000;will-change:width,height}
+.plate{position:relative;overflow:hidden;background:#000;will-change:clip-path}
 .nk{position:absolute;left:50%;top:50%;aspect-ratio:605/829;border-radius:6px}
 .nk-l{position:absolute;display:block;max-width:none;object-fit:fill;transform-origin:0 0;pointer-events:none;user-select:none}
 .nk-m{opacity:0}
@@ -139,7 +139,7 @@ footer{background:var(--dark);color:#fff;padding:40px 20px 26px;position:relativ
 }
 @media(max-width:420px){header .bkk{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reel{opacity:1;filter:none;transform:none}.card{opacity:1;transform:none}.w{opacity:1}.pen{opacity:1;transform:none}}
-.pinfo{left:50%;right:auto;bottom:clamp(20px,6vh,56px);width:min(560px,88vw);max-width:none;text-align:center;transform:translate(-50%,16px)}.pinfo.on{transform:translate(-50%,0)}.nk-v{display:block;width:100%;height:100%;object-fit:cover;border-radius:5.4% / 4%}.plate-bg{position:absolute;inset:0;background:#000 url(/assets/siamburi-plate@2x.webp) center 62%/cover no-repeat;opacity:0;pointer-events:none}.pinfo h3,.pinfo p{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:0}.pinfo h3{font-size:clamp(40px,4.4vw,64px);line-height:1.05}.pinfo p{font-size:clamp(18px,1.6vw,22px);line-height:1.35}.feat{display:block;margin:0 0 8px;overflow:hidden}.feat video{display:block;width:100%;height:auto;aspect-ratio:1424/800;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.feat:hover video{transform:scale(1.015)}@media(prefers-reduced-motion:reduce){.feat:hover video{transform:none}}.sw{display:block;overflow:hidden}.sw video{display:block;width:100%;height:auto;aspect-ratio:708/644;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.sw:hover video{transform:scale(1.015)}@media(prefers-reduced-motion:reduce){.sw:hover video{transform:none}}.allwork{display:table;margin:48px auto 24px;padding:12px 22px;border:1px solid #111;border-radius:999px;color:#111;transition:background .25s,color .25s}.allwork:hover{background:#111;color:#fff}.allwork:focus-visible{outline:1px solid #111;outline-offset:4px}
+.pinfo{left:50%;right:auto;bottom:clamp(20px,6vh,56px);width:min(560px,88vw);max-width:none;text-align:center;transform:translate(-50%,16px)}.pinfo.on{transform:translate(-50%,0)}.nk-v{display:block;width:100%;height:100%;object-fit:cover;border-radius:5.4% / 4%}.plate-bg{position:absolute;inset:0;background:#000 url(/assets/siamburi-plate@2x.webp) center 45%/cover no-repeat;opacity:0;pointer-events:none;will-change:transform}.pinfo h3,.pinfo p{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:0}.pinfo h3{font-size:clamp(40px,4.4vw,64px);line-height:1.05}.pinfo p{font-size:clamp(18px,1.6vw,22px);line-height:1.35}.feat{display:block;margin:0 0 8px;overflow:hidden}.feat video{display:block;width:100%;height:auto;aspect-ratio:1424/800;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.feat:hover video{transform:scale(1.015)}@media(prefers-reduced-motion:reduce){.feat:hover video{transform:none}}.sw{display:block;overflow:hidden}.sw video{display:block;width:100%;height:auto;aspect-ratio:708/644;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.sw:hover video{transform:scale(1.015)}@media(prefers-reduced-motion:reduce){.sw:hover video{transform:none}}.allwork{display:table;margin:48px auto 24px;padding:12px 22px;border:1px solid #111;border-radius:999px;color:#111;transition:background .25s,color .25s}.allwork:hover{background:#111;color:#fff}.allwork:focus-visible{outline:1px solid #111;outline-offset:4px}
 .orbit-hero{min-height:100svh;display:grid;place-items:center;padding:72px 20px 24px}.orbit-hero .orbit{width:min(780px,92vw,calc(100svh - 110px));aspect-ratio:1}
 @media (max-width:860px){.orbit-hero{min-height:0;padding:80px 16px 8px}}
 .x-old{grid-template-columns:minmax(0,560px) minmax(0,600px);justify-content:center;gap:clamp(24px,5vw,80px);place-items:center}
@@ -326,9 +326,9 @@ function frame(){
   const e=1-Math.pow(1-clamp(q/0.6),3);
   const ratio=829/605,w0=Math.min(420,vw*.72,vh*.78/ratio),h0=w0*ratio;
   const pw=lerp(w0,vw,e),ph=lerp(h0,vh,e);
-  plate.style.width=pw+'px';plate.style.height=ph+'px';plate.style.borderRadius=lerp(8,0,e)+'px';
+  plate.style.width=vw+'px';plate.style.height=vh+'px';const ix=(vw-pw)/2,iy=(vh-ph)/2;plate.style.clipPath=`inset(${iy}px ${ix}px ${iy}px ${ix}px round ${lerp(8,0,e)}px)`;
   const ch=Math.min(lerp(h0,ph*.6,e),pw*lerp(1,.84,e)*ratio),cw=ch/ratio;
-  nk.style.width=cw+'px';nk.style.opacity=String(1-clamp((e-.12)/.3));document.getElementById('pbg').style.opacity=String(clamp((e-.04)/.3));nk.style.height=ch+'px';nk.style.transform=`translate(-50%,-50%) translate(0,${-e*vh*.08}px)`;
+  nk.style.display='none';const pbg=document.getElementById('pbg');pbg.style.opacity='1';pbg.style.transform=`scale(${lerp(1.18,1,e)})`;
   const now=performance.now()/1000;
   pm.x=lerp(pm.x,pm.tx,.08);pm.y=lerp(pm.y,pm.ty,.08);
   layers.forEach(l=>{
