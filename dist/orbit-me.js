@@ -4,9 +4,9 @@
    Options (data- attributes): data-ink (line colour), data-labels="off" to hide shop labels, data-speed (spin, default 1). */
 (function () {
   var ORBITS = [
-    { mark: 'c', r: 95, tx: 1.15, tz: 0.35, sp: 0.0009, shops: [['TECH', 900, 0], ['RESEARCH', 900, 0]] },
-    { mark: 't', r: 150, tx: 0.55, tz: -0.8, sp: 0.0006, shops: [['CRAFT', 900, 0]] },
-    { mark: 's', r: 196, tx: 1.45, tz: 1.0, sp: 0.00045, shops: [['DESIGN', 900, 0]] }
+    { mark: 'c', r: 95, tx: 1.15, tz: 0.35, sp: 0.0009, shops: [] },
+    { mark: 'c', r: 165, tx: 0.55, tz: -0.8, sp: 0.0005, shops: [['TECH', 900, 0], ['CRAFT', 900, 0], ['DESIGN', 900, 0], ['RESEARCH', 900, 0]] },
+    { mark: 's', r: 196, tx: 1.45, tz: 1.0, sp: 0.00045, shops: [] }
   ];
   var CARDS = ['TECH', 'CRAFT', 'DESIGN', 'RESEARCH'], CR = { r: 70, tx: 0.25, tz: 0.1 }, R = 214;
 
@@ -62,6 +62,7 @@
         g.lineWidth = 0.9; poly(pts);
         o.shops.forEach(function (s, i) { var q = proj(orbitPt(o, i / o.shops.length * Math.PI * 2 + t * o.sp + o.r)); marks.push({ q: q, s: s, o: o }); });
       });
+      rgba(0.55); g.lineWidth = 0.8; for (var i1 = 0; i1 < marks.length; i1++) for (var i2 = i1 + 1; i2 < marks.length; i2++) { g.beginPath(); g.moveTo(marks[i1].q[0], marks[i1].q[1]); g.lineTo(marks[i2].q[0], marks[i2].q[1]); g.stroke(); } rgba(1);
       marks.sort(function (a, b) { return b.q[2] - a.q[2]; });
       marks.forEach(function (mk) {
         var q = mk.q, depth = Math.max(0.3, Math.min(1, (260 - q[2]) / 420)), cq = cp[mk.s[2]];
