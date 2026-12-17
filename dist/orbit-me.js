@@ -4,9 +4,9 @@
    Options (data- attributes): data-ink (line colour), data-labels="off" to hide shop labels, data-speed (spin, default 1). */
 (function () {
   var ORBITS = [
-    { mark: 'c', r: 95, tx: 1.15, tz: 0.35, sp: 0.0009, shops: [['AI', 900, 0], ['PROTOTYPING', 900, 0], ['WEB', 900, 0], ['CODE', 900, 0]] },
-    { mark: 't', r: 150, tx: 0.55, tz: -0.8, sp: 0.0006, shops: [['PRINT', 900, 1], ['TYPOGRAPHY', 900, 1], ['ILLUSTRATION', 900, 1], ['PACKAGING', 900, 1], ['MOTION', 900, 2]] },
-    { mark: 's', r: 196, tx: 1.45, tz: 1.0, sp: 0.00045, shops: [['BRAND', 900, 2], ['UX/UI', 900, 2], ['INTERVIEWS', 900, 3], ['USABILITY TESTS', 900, 3], ['CULTURE', 900, 3]] }
+    { mark: 'c', r: 95, tx: 1.15, tz: 0.35, sp: 0.0009, shops: [['TECH', 900, 0], ['RESEARCH', 900, 0]] },
+    { mark: 't', r: 150, tx: 0.55, tz: -0.8, sp: 0.0006, shops: [['CRAFT', 900, 0]] },
+    { mark: 's', r: 196, tx: 1.45, tz: 1.0, sp: 0.00045, shops: [['DESIGN', 900, 0]] }
   ];
   var CARDS = ['TECH', 'CRAFT', 'DESIGN', 'RESEARCH'], CR = { r: 70, tx: 0.25, tz: 0.1 }, R = 214;
 
@@ -57,15 +57,7 @@
       var fs = Math.min(10, Math.max(8, 7 * S));
       g.font = fs + "px 'IBM Plex Mono', ui-monospace, monospace";
       if (labels) g.fillText('AMMILY PRAIN', CX + 10 * S, CY + 22 * S);
-      var cr = []; for (var c = 0; c <= 48; c++) cr.push(orbitPt(CR, c / 48 * Math.PI * 2));
-      g.setLineDash([2, 2]); g.lineWidth = 0.7; rgba(0.5); poly(cr); g.setLineDash([]); rgba(1);
-      var cp = CARDS.map(function (lab, i) {
-        var q = proj(orbitPt(CR, i / CARDS.length * Math.PI * 2 - t * 0.0004)), w = 7 * S, h = 4.5 * S;
-        g.clearRect(q[0] - w, q[1] - h, 2 * w, 2 * h); g.lineWidth = 1; g.strokeRect(q[0] - w, q[1] - h, 2 * w, 2 * h);
-        g.beginPath(); g.moveTo(q[0] - w, q[1] - 1.5 * S); g.lineTo(q[0] + w, q[1] - 1.5 * S); g.stroke();
-        if (labels) { var f0=g.font; g.font='500 '+Math.round(fs*1.35)+"px 'IBM Plex Mono', ui-monospace, monospace"; g.fillText(lab, q[0] + 10 * S, q[1] + 4 * S); g.font=f0; }
-        return q;
-      });
+      var cp=[[CX,CY]];
       var marks = [];
       ORBITS.forEach(function (o) {
         var pts = []; for (var j = 0; j <= 72; j++) pts.push(orbitPt(o, j / 72 * Math.PI * 2));
@@ -76,13 +68,13 @@
       marks.forEach(function (mk) {
         var q = mk.q, depth = Math.max(0.3, Math.min(1, (260 - q[2]) / 420)), cq = cp[mk.s[2]];
         rgba(depth);
-        g.setLineDash([1.5, 3]); g.lineWidth = 0.7; g.beginPath(); g.moveTo(CX, CY); g.lineTo(cq[0], cq[1]); g.lineTo(q[0], q[1]); g.stroke(); g.setLineDash([]);
-        var s = (2.5 + mk.s[1] / 450) * S; g.beginPath();
+        g.setLineDash([1.5, 3]); g.lineWidth = 0.7; g.beginPath(); g.moveTo(CX, CY); g.lineTo(q[0], q[1]); g.stroke(); g.setLineDash([]);
+        var s = 5 * S; g.beginPath();
         if (mk.o.mark === 'c') g.arc(q[0], q[1], s, 0, Math.PI * 2);
         else if (mk.o.mark === 't') { g.moveTo(q[0], q[1] - s * 1.2); g.lineTo(q[0] + s, q[1] + s * 0.8); g.lineTo(q[0] - s, q[1] + s * 0.8); g.closePath(); }
         else g.rect(q[0] - s * 0.85, q[1] - s * 0.85, s * 1.7, s * 1.7);
         g.fill();
-        if (labels) { g.textAlign = 'center'; g.fillText(mk.s[0], q[0], q[1] - s - 13 * S); g.globalAlpha*=0.6;g.fillText(CARDS[mk.s[2]], q[0], q[1] - s - 3 * S); g.textAlign = 'left'; }
+        if (labels) { g.textAlign = 'center'; var f1=g.font; g.font='500 '+Math.round(fs*1.4)+"px 'IBM Plex Mono', ui-monospace, monospace"; g.fillText(mk.s[0], q[0], q[1] - s - 8 * S); g.font=f1;  g.textAlign = 'left'; }
       });
       rgba(1);
     }
