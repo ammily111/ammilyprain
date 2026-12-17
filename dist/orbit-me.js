@@ -60,17 +60,18 @@
       ORBITS.forEach(function (o) {
         var pts = []; for (var j = 0; j <= 72; j++) pts.push(orbitPt(o, j / 72 * Math.PI * 2));
         g.setLineDash([6*S,4*S]); g.lineWidth = 1.4; poly(pts); g.setLineDash([]);
-        o.shops.forEach(function (s, i) { var a0 = i / o.shops.length * Math.PI * 2 + t * o.sp + o.r; var q = proj(orbitPt(o, a0)); marks.push({ q: q, s: s, o: o }); });
+        o.shops.forEach(function (s, i) { var a0 = i / o.shops.length * Math.PI * 2 + t * o.sp + o.r; for (var k = 9; k >= 1; k--) { var qb = proj(orbitPt(o, a0 - k * 0.15)); var d0 = Math.max(0.35, Math.min(1, (260 - qb[2]) / 420)); var rb = (5 + (9 - k) * 0.6) * S; g.globalAlpha = d0; g.beginPath(); g.arc(qb[0], qb[1], rb, 0, Math.PI * 2); g.fill(); g.save(); g.globalCompositeOperation='destination-out'; g.lineWidth=1.6*S; g.stroke(); g.restore(); } g.globalAlpha = 1; var q = proj(orbitPt(o, a0)); marks.push({ q: q, s: s, o: o }); });
       });
       marks.sort(function (a, b) { return b.q[2] - a.q[2]; });
       marks.forEach(function (mk) {
         var q = mk.q, depth = Math.max(0.3, Math.min(1, (260 - q[2]) / 420)), cq = cp[mk.s[2]];
         rgba(depth);
         g.setLineDash([1.5, 3]); g.lineWidth = 0.7; g.beginPath(); g.moveTo(CX, CY); g.lineTo(q[0], q[1]); g.stroke(); g.setLineDash([]);
-        var n = mk.o.mark === 'c' ? 8 : mk.o.mark === 't' ? 6 : 10, rb = 4.6 * S, R0 = rb * 0.92 / Math.sin(Math.PI / n), s = R0 + rb, rot = t * 0.0006;
-        for (var bi = 0; bi < n; bi++) { var ab = bi / n * Math.PI * 2 + rot, bx = q[0] + Math.cos(ab) * R0, by = q[1] + Math.sin(ab) * R0;
-          g.beginPath(); g.arc(bx, by, rb, 0, Math.PI * 2); g.fill();
-          g.save(); g.globalCompositeOperation = 'destination-out'; g.lineWidth = 1.2 * S; g.beginPath(); g.arc(bx, by, rb * 0.42, 0, Math.PI * 2); g.stroke(); g.restore(); }
+        var s = 12 * S; g.beginPath();
+        if (mk.o.mark === 'c') g.arc(q[0], q[1], s, 0, Math.PI * 2);
+        else if (mk.o.mark === 't') { g.moveTo(q[0], q[1] - s * 1.2); g.lineTo(q[0] + s, q[1] + s * 0.8); g.lineTo(q[0] - s, q[1] + s * 0.8); g.closePath(); }
+        else g.rect(q[0] - s * 0.85, q[1] - s * 0.85, s * 1.7, s * 1.7);
+        g.fill();
         if (labels) { g.textAlign = 'center'; var f1=g.font; g.font='500 '+Math.round(fs*1.4)+"px 'IBM Plex Mono', ui-monospace, monospace"; g.fillText(mk.s[0], q[0], q[1] - s - 8 * S); g.font=f1;  g.textAlign = 'left'; }
       });
       rgba(1);
