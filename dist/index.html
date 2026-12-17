@@ -149,7 +149,7 @@ footer{background:var(--dark);color:#fff;padding:90px 20px 26px;position:relativ
 .sys{width:100%;height:100%;display:block;overflow:visible}
 .sys .ln{fill:none;stroke:#ECEAE4;stroke-width:1.2}.sys .tk{stroke:#ECEAE4;stroke-width:3}.sys .dt{stroke:#ECEAE4;stroke-width:1;stroke-dasharray:1.5 4;opacity:.7}.sys .cn{stroke:#ECEAE4;stroke-width:.8;opacity:.45}
 .sys .dot{fill:#ECEAE4}.sys .lb{fill:#ECEAE4;font-size:14px;letter-spacing:.06em}
-.sys .rot{transform-origin:360px 360px;animation:sysrot 60s linear infinite}@media (max-width:700px){.sys .lb{font-size:24px}.cn-tl,.cn-tr,.cn-br{font-size:9px}.sys-wrap{margin-top:12px}}@keyframes sysrot{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.sys .rot{animation:none}}
+.sys .rot{transform-origin:360px 360px;animation:sysrot 40s linear infinite reverse}@media (max-width:700px){.sys .lb{font-size:24px}.cn-tl,.cn-tr,.cn-br{font-size:9px}.sys-wrap{margin-top:12px}}@keyframes sysrot{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.sys .rot{animation:none}}
 .cn-tl,.cn-tr,.cn-br,.cn-bl{position:absolute;font-size:11px;letter-spacing:.08em;opacity:.8}.cn-tl{left:0;top:0}.cn-tr{right:0;top:0}.cn-br{right:0;bottom:0}.cn-bl{left:0;bottom:4px;display:flex;gap:10px}.cn-bl i{display:block;width:34px;height:5px;background:#ECEAE4}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -348,5 +348,13 @@ requestAnimationFrame(frame);
 const hdr=document.querySelector('header');const hu=()=>hdr.classList.toggle('solid',scrollY>Math.max(120,innerHeight*.7));addEventListener('scroll',hu,{passive:true});hu();
 }
 </script>
-</body>
+<script>(function(){var s=document.querySelector('.sys');if(!s)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var C=360,R=330,base=[-125,-40,55,140];
+var rad=[].slice.call(s.querySelectorAll('line.dt')).slice(1),cn=[].slice.call(s.querySelectorAll('line.cn')),dots=[].slice.call(s.querySelectorAll('circle.dot')).slice(4),lbs=[].slice.call(s.querySelectorAll('text.lb'));
+var pairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],t0=performance.now();
+function P(a,r){a=a*Math.PI/180;return[C+r*Math.cos(a),C+r*Math.sin(a)]}
+function f(now){var off=(now-t0)/1000*6,p=base.map(function(a){return P(a+off,R)});
+p.forEach(function(q,i){rad[i].setAttribute('x2',q[0]);rad[i].setAttribute('y2',q[1]);dots[i].setAttribute('cx',q[0]);dots[i].setAttribute('cy',q[1]);var l=P(base[i]+off,R-52);lbs[i].setAttribute('x',l[0]);lbs[i].setAttribute('y',l[1])});
+pairs.forEach(function(pr,k){cn[k].setAttribute('x1',p[pr[0]][0]);cn[k].setAttribute('y1',p[pr[0]][1]);cn[k].setAttribute('x2',p[pr[1]][0]);cn[k].setAttribute('y2',p[pr[1]][1])});
+requestAnimationFrame(f)}requestAnimationFrame(f)})();</script></body>
 </html>
