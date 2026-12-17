@@ -140,7 +140,9 @@ footer{background:var(--dark);color:#fff;padding:90px 20px 26px;position:relativ
 @media(max-width:420px){header .bkk{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reel{opacity:1;filter:none;transform:none}.card{opacity:1;transform:none}.w{opacity:1}.pen{opacity:1;transform:none}}
 .pinfo{left:50%;right:auto;bottom:clamp(20px,6vh,56px);width:min(560px,88vw);max-width:none;text-align:center;transform:translate(-50%,16px)}.pinfo.on{transform:translate(-50%,0)}.nk-v{display:block;width:100%;height:100%;object-fit:cover;border-radius:5.4% / 4%}.plate-bg{position:absolute;inset:0;background:#000 url(/assets/siamburi-plate@2x.webp) center 62%/cover no-repeat;opacity:0;pointer-events:none}.pinfo h3,.pinfo p{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:0}.pinfo h3{font-size:clamp(40px,4.4vw,64px);line-height:1.05}.pinfo p{font-size:clamp(18px,1.6vw,22px);line-height:1.35}.feat{display:block;margin:0 0 8px;overflow:hidden}.feat video{display:block;width:100%;height:auto;aspect-ratio:1424/800;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.feat:hover video{transform:scale(1.015)}@media(prefers-reduced-motion:reduce){.feat:hover video{transform:none}}.sw{display:block;overflow:hidden}.sw video{display:block;width:100%;height:auto;aspect-ratio:708/644;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.sw:hover video{transform:scale(1.015)}@media(prefers-reduced-motion:reduce){.sw:hover video{transform:none}}.allwork{display:table;margin:48px auto 24px;padding:12px 22px;border:1px solid #111;border-radius:999px;color:#111;transition:background .25s,color .25s}.allwork:hover{background:#111;color:#fff}.allwork:focus-visible{outline:1px solid #111;outline-offset:4px}
-.intro.has-orbit{grid-template-columns:minmax(0,560px) minmax(0,600px);justify-content:center;gap:clamp(24px,5vw,80px);place-items:center}
+.orbit-hero{min-height:100svh;display:grid;place-items:center;padding:72px 20px 24px}.orbit-hero .orbit{width:min(780px,92vw,calc(100svh - 110px));aspect-ratio:1}
+@media (max-width:860px){.orbit-hero{min-height:0;padding:80px 16px 8px}}
+.x-old{grid-template-columns:minmax(0,560px) minmax(0,600px);justify-content:center;gap:clamp(24px,5vw,80px);place-items:center}
 .intro .orbit{width:min(600px,44vw);aspect-ratio:1;position:relative;z-index:1}
 @media (max-width:860px){.intro.has-orbit{grid-template-columns:1fr}.intro .orbit{width:min(520px,92vw);order:2}}
 </style>
@@ -156,18 +158,14 @@ footer{background:var(--dark);color:#fff;padding:90px 20px 26px;position:relativ
   <a class="t11 r fade clock" style="animation-delay:.2s" href="mailto:ammilyprain@gmail.com" aria-label="Contact me (ammilyprain@gmail.com)"><span class="ck-a"><span class="bkk">Bangkok </span><b id="clk">--:--</b></span><span class="ck-b">Contact me</span></a>
 </header>
 
-<section class="intro has-orbit" id="info">
+<section class="orbit-hero" id="top"><div class="orbit" data-ink="#ECEAE4" data-speed="0.6"></div></section>
+<svg id="badge" hidden aria-hidden="true"></svg><section class="intro" id="info">
   <div class="intro-in">
     <h2 class="t40 nar" id="say">I'm a designer always experimenting with something new, curious about tech, craft and function.</h2>
     <p class="t14">I'm passionate about user experience. I ask why a lot, why people choose one thing over another, and why a place, a product or a printed thing makes them feel the way it does. I love learning and I like a hard problem. A graphic designer from Thailand, moving between brand systems, campaigns and product UX.</p>
     <a class="row t14" href="mailto:ammilyprain@gmail.com"><span>Contact me</span><span class="dot"></span></a>
   </div>
-<div class="orbit" data-ink="#ECEAE4" data-speed="0.6" aria-label="AI Spend Tracker orbit"></div>
-  <svg class="badge" id="badge" viewBox="0 0 150 150" aria-hidden="true">
-    <defs><path id="cp" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
-    <text><textPath href="#cp">AMMILY PRAIN · TECH · CRAFT · FUNCTION · </textPath></text>
-    <circle cx="75" cy="75" r="5" fill="#e2412e"/>
-  </svg>
+  
 </section>
 
 <section class="press" id="press">
@@ -344,5 +342,5 @@ requestAnimationFrame(frame);
 const hdr=document.querySelector('header');const hu=()=>hdr.classList.toggle('solid',scrollY>Math.max(120,innerHeight*.7));addEventListener('scroll',hu,{passive:true});hu();
 }
 </script>
-<script src="/orbit.js" defer></script></body>
+<script src="/orbit-me.js" defer></script></body>
 </html>
