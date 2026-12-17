@@ -54,7 +54,7 @@
       g.lineWidth = 2.2; for (var m = 0; m < 6; m++) { var am = m / 6 * Math.PI * 2 + 0.3, r1 = (R * 0.7 - 4) * S, r2 = (R * 0.7 + 4) * S; g.beginPath(); g.moveTo(CX + Math.cos(am) * r1, CY + Math.sin(am) * r1); g.lineTo(CX + Math.cos(am) * r2, CY + Math.sin(am) * r2); g.stroke(); }
       var fs = Math.min(10, Math.max(8, 7 * S));
       g.font = fs + "px 'IBM Plex Mono', ui-monospace, monospace";
-      var nf=Math.round(Math.max(18,24*S)); g.font='400 '+nf+"px 'Archivo', Helvetica, Arial, sans-serif"; var nw=g.measureText('Ammily Prain').width; g.clearRect(CX-nw/2-10,CY-nf*0.75,nw+20,nf*1.5); g.textAlign='center'; g.textBaseline='middle'; g.fillText('Ammily Prain',CX,CY); g.textAlign='left'; g.textBaseline='alphabetic'; g.font = fs + "px 'IBM Plex Mono', ui-monospace, monospace";
+      g.font = fs + "px 'IBM Plex Mono', ui-monospace, monospace";
       var cp=[[CX,CY]];
       var marks = [];
       ORBITS.forEach(function (o) {
