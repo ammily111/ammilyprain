@@ -145,21 +145,6 @@ footer{background:var(--dark);color:#fff;padding:90px 20px 26px;position:relativ
 .x-old{grid-template-columns:minmax(0,560px) minmax(0,600px);justify-content:center;gap:clamp(24px,5vw,80px);place-items:center}
 .intro .orbit{width:min(600px,44vw);aspect-ratio:1;position:relative;z-index:1}
 @media (max-width:860px){.intro.has-orbit{grid-template-columns:1fr}.intro .orbit{width:min(520px,92vw);order:2}}
-.axis-hero{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#ECEAE4;font-family:"Archivo",Helvetica,Arial,sans-serif}
-.ax-lines{position:absolute;inset:0;width:100%;height:100%}
-.ax-lines line{stroke-width:2;vector-effect:non-scaling-stroke}
-.ax-lines .solid{stroke:#ECEAE4}.ax-lines .dot{stroke:#ECEAE4;stroke-dasharray:2 6;stroke-linecap:round;stroke-width:3}.ax-lines .dash{stroke:#5d5d5d;stroke-dasharray:12 8}
-.ax{position:absolute;font-size:clamp(28px,4.4vw,64px);line-height:1;letter-spacing:-.01em;background:var(--dark);padding:0 .12em}
-.t-top{left:50%;top:calc(11.6% - .55em);transform:translateX(-50%)}
-.t-bot{left:50%;top:calc(88.3% - .45em);transform:translateX(-50%)}
-.t-left{left:clamp(8px,2vw,28px);top:53%;transform:translateY(-50%) rotate(-90deg) translateX(-50%);transform-origin:left top;padding:0}
-.t-right{right:clamp(8px,2vw,28px);top:47%;transform:translateY(-50%) rotate(90deg) translateX(50%);transform-origin:right top;padding:0}
-.g{color:#6a6a6a}.g-tr{right:clamp(10px,2vw,28px);top:clamp(10px,1.5vw,20px);top:calc(6.6% - .5em)}.g-bl{left:clamp(10px,2vw,28px);top:calc(93.3% - .5em)}.g-br{right:clamp(10px,2vw,28px);top:calc(93.3% - .5em)}
-.ax-name{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;font-weight:400;font-size:clamp(32px,5.4vw,84px);line-height:1;white-space:nowrap;background:var(--dark);padding:.08em .2em;letter-spacing:-.02em}
-.note{position:absolute;font-size:13px;line-height:16px;color:#cfcdc7}
-.n1{right:calc(50% + clamp(140px,17vw,270px));top:calc(50% - 90px)}.n2{left:calc(50% + clamp(140px,17vw,270px));top:calc(50% + 40px)}
-.fig{position:absolute;left:calc(50% - 70px);top:72%;font-size:10px;font-style:italic;color:#9a9a9a}
-@media (max-width:700px){.note{display:none}.g{font-size:20px}.t-left,.t-right{font-size:26px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script></head>
@@ -173,21 +158,7 @@ footer{background:var(--dark);color:#fff;padding:90px 20px 26px;position:relativ
   <a class="t11 r fade clock" style="animation-delay:.2s" href="mailto:ammilyprain@gmail.com" aria-label="Contact me (ammilyprain@gmail.com)"><span class="ck-a"><span class="bkk">Bangkok </span><b id="clk">--:--</b></span><span class="ck-b">Contact me</span></a>
 </header>
 
-<section class="axis-hero" id="top" aria-label="Ammily Prain: tech, craft, design, research">
-<svg class="ax-lines" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
-<line x1="500" y1="70" x2="500" y2="530" class="solid"/>
-<line x1="70" y1="318" x2="930" y2="282" class="dot"/>
-<line x1="110" y1="560" x2="890" y2="40" class="dash"/>
-<line x1="560" y1="560" x2="900" y2="560" class="dash"/>
-</svg>
-<span class="ax t-top">Tech</span><span class="ax t-bot">Craft</span>
-<span class="ax t-left">Design</span><span class="ax t-right">Research</span>
-<span class="ax g g-tr">Product UX</span><span class="ax g g-bl">Brand</span><span class="ax g g-br">Print</span>
-<h1 class="ax-name">Ammily Prain</h1>
-<span class="note n1">Graphic designer<br>from Thailand</span>
-<span class="note n2">Curious about<br>how people behave</span>
-<span class="fig">fig. 01</span>
-</section>
+<section class="orbit-hero" id="top"><div class="orbit" data-ink="#ECEAE4" data-speed="0.6"></div></section>
 <svg id="badge" hidden aria-hidden="true"></svg><section class="intro" id="info">
   <div class="intro-in">
     <h2 class="t40 nar" id="say">I'm a designer always experimenting with something new, curious about tech, craft and function.</h2>
@@ -371,5 +342,5 @@ requestAnimationFrame(frame);
 const hdr=document.querySelector('header');const hu=()=>hdr.classList.toggle('solid',scrollY>Math.max(120,innerHeight*.7));addEventListener('scroll',hu,{passive:true});hu();
 }
 </script>
-</body>
+<script src="/orbit-me.js" defer></script></body>
 </html>

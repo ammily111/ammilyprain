@@ -52,11 +52,9 @@
       for (var k = -2; k <= 2; k++) { var lat = k * 0.5, rr = Math.cos(lat) * R, yy = Math.sin(lat) * R, p2 = []; for (var j2 = 0; j2 <= 48; j2++) { var a2 = j2 / 48 * Math.PI * 2; p2.push([Math.cos(a2) * rr, yy, Math.sin(a2) * rr]); } poly(p2); }
       rgba(1); g.lineWidth = 0.9; g.beginPath(); g.arc(CX, CY, R * 0.7 * S, 0, Math.PI * 2); g.stroke();
       g.lineWidth = 2.2; for (var m = 0; m < 6; m++) { var am = m / 6 * Math.PI * 2 + 0.3, r1 = (R * 0.7 - 4) * S, r2 = (R * 0.7 + 4) * S; g.beginPath(); g.moveTo(CX + Math.cos(am) * r1, CY + Math.sin(am) * r1); g.lineTo(CX + Math.cos(am) * r2, CY + Math.sin(am) * r2); g.stroke(); }
-      g.lineWidth = 0.8; g.beginPath(); g.arc(CX, CY, 7 * S, 0, Math.PI * 2); g.stroke();
-      for (var n = 0; n < 8; n++) { var an = n / 8 * Math.PI * 2; g.beginPath(); g.moveTo(CX + Math.cos(an) * 9 * S, CY + Math.sin(an) * 9 * S); g.lineTo(CX + Math.cos(an) * (n % 2 ? 12 : 16) * S, CY + Math.sin(an) * (n % 2 ? 12 : 16) * S); g.stroke(); }
       var fs = Math.min(10, Math.max(8, 7 * S));
       g.font = fs + "px 'IBM Plex Mono', ui-monospace, monospace";
-      if (labels) g.fillText('AMMILY PRAIN', CX + 10 * S, CY + 22 * S);
+      var nf=Math.round(Math.max(18,24*S)); g.font='400 '+nf+"px 'Archivo', Helvetica, Arial, sans-serif"; var nw=g.measureText('Ammily Prain').width; g.clearRect(CX-nw/2-10,CY-nf*0.75,nw+20,nf*1.5); g.textAlign='center'; g.textBaseline='middle'; g.fillText('Ammily Prain',CX,CY); g.textAlign='left'; g.textBaseline='alphabetic'; g.font = fs + "px 'IBM Plex Mono', ui-monospace, monospace";
       var cp=[[CX,CY]];
       var marks = [];
       ORBITS.forEach(function (o) {
