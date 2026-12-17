@@ -47,7 +47,7 @@
     function draw() {
       g.clearRect(0, 0, cv.width, cv.height);
       g.strokeStyle = ink; g.fillStyle = ink;
-      rgba(0.16); g.lineWidth = 0.5;
+      rgba(0.45); g.lineWidth = 0.9; g.setLineDash([3*S,3*S]);
       for (var i = 0; i < 6; i++) { var lon = i / 6 * Math.PI, pts = []; for (var j = 0; j <= 48; j++) { var a = j / 48 * Math.PI * 2; pts.push([Math.cos(a) * R * Math.cos(lon), Math.sin(a) * R, Math.cos(a) * R * Math.sin(lon)]); } poly(pts); }
       for (var k = -2; k <= 2; k++) { var lat = k * 0.5, rr = Math.cos(lat) * R, yy = Math.sin(lat) * R, p2 = []; for (var j2 = 0; j2 <= 48; j2++) { var a2 = j2 / 48 * Math.PI * 2; p2.push([Math.cos(a2) * rr, yy, Math.sin(a2) * rr]); } poly(p2); }
       rgba(1); g.lineWidth = 0.9; g.beginPath(); g.arc(CX, CY, R * 0.7 * S, 0, Math.PI * 2); g.stroke();
@@ -59,15 +59,15 @@
       var marks = [];
       ORBITS.forEach(function (o) {
         var pts = []; for (var j = 0; j <= 72; j++) pts.push(orbitPt(o, j / 72 * Math.PI * 2));
-        g.lineWidth = 0.9; poly(pts);
-        o.shops.forEach(function (s, i) { var q = proj(orbitPt(o, i / o.shops.length * Math.PI * 2 + t * o.sp + o.r)); marks.push({ q: q, s: s, o: o }); });
+        g.setLineDash([6*S,4*S]); g.lineWidth = 1.4; poly(pts); g.setLineDash([]);
+        o.shops.forEach(function (s, i) { var a0 = i / o.shops.length * Math.PI * 2 + t * o.sp + o.r; for (var k = 9; k >= 1; k--) { var qb = proj(orbitPt(o, a0 - k * 0.15)); var d0 = Math.max(0.35, Math.min(1, (260 - qb[2]) / 420)); var rb = (5 + (9 - k) * 0.6) * S; g.globalAlpha = d0; g.beginPath(); g.arc(qb[0], qb[1], rb, 0, Math.PI * 2); g.fill(); g.save(); g.globalCompositeOperation='destination-out'; g.lineWidth=1.6*S; g.stroke(); g.restore(); } g.globalAlpha = 1; var q = proj(orbitPt(o, a0)); marks.push({ q: q, s: s, o: o }); });
       });
       marks.sort(function (a, b) { return b.q[2] - a.q[2]; });
       marks.forEach(function (mk) {
         var q = mk.q, depth = Math.max(0.3, Math.min(1, (260 - q[2]) / 420)), cq = cp[mk.s[2]];
         rgba(depth);
         g.setLineDash([1.5, 3]); g.lineWidth = 0.7; g.beginPath(); g.moveTo(CX, CY); g.lineTo(q[0], q[1]); g.stroke(); g.setLineDash([]);
-        var s = 5 * S; g.beginPath();
+        var s = 12 * S; g.beginPath();
         if (mk.o.mark === 'c') g.arc(q[0], q[1], s, 0, Math.PI * 2);
         else if (mk.o.mark === 't') { g.moveTo(q[0], q[1] - s * 1.2); g.lineTo(q[0] + s, q[1] + s * 0.8); g.lineTo(q[0] - s, q[1] + s * 0.8); g.closePath(); }
         else g.rect(q[0] - s * 0.85, q[1] - s * 0.85, s * 1.7, s * 1.7);
@@ -75,7 +75,10 @@
         if (labels) { g.textAlign = 'center'; var f1=g.font; g.font='500 '+Math.round(fs*1.4)+"px 'IBM Plex Mono', ui-monospace, monospace"; g.fillText(mk.s[0], q[0], q[1] - s - 8 * S); g.font=f1;  g.textAlign = 'left'; }
       });
       rgba(1);
+      if (!grain) { grain = document.createElement('canvas'); grain.width = grain.height = 256; var gc = grain.getContext('2d'), id = gc.createImageData(256, 256); for (var z = 0; z < id.data.length; z += 4) { var v = Math.random() * 255; id.data[z] = id.data[z+1] = id.data[z+2] = v; id.data[z+3] = Math.random() < 0.5 ? 0 : 160; } gc.putImageData(id, 0, 0); }
+      g.save(); g.globalCompositeOperation = 'destination-out'; g.globalAlpha = 0.6; g.fillStyle = g.createPattern(grain, 'repeat'); g.fillRect(0, 0, W, W); g.restore();
     }
+    var grain = null;
     function tick(now) {
       requestAnimationFrame(tick);
       if (now - last < 33) return; last = now;
