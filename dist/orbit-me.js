@@ -52,6 +52,8 @@
       for (var k = -2; k <= 2; k++) { var lat = k * 0.5, rr = Math.cos(lat) * R, yy = Math.sin(lat) * R, p2 = []; for (var j2 = 0; j2 <= 48; j2++) { var a2 = j2 / 48 * Math.PI * 2; p2.push([Math.cos(a2) * rr, yy, Math.sin(a2) * rr]); } poly(p2); }
       rgba(1); g.lineWidth = 0.9; g.beginPath(); g.arc(CX, CY, R * 0.7 * S, 0, Math.PI * 2); g.stroke();
       g.lineWidth = 2.2; for (var m = 0; m < 6; m++) { var am = m / 6 * Math.PI * 2 + 0.3, r1 = (R * 0.7 - 4) * S, r2 = (R * 0.7 + 4) * S; g.beginPath(); g.moveTo(CX + Math.cos(am) * r1, CY + Math.sin(am) * r1); g.lineTo(CX + Math.cos(am) * r2, CY + Math.sin(am) * r2); g.stroke(); }
+      var L = 26 * S, wd = 3.2 * S; g.beginPath(); g.moveTo(CX, CY - L); g.quadraticCurveTo(CX + wd * 0.3, CY - wd * 0.3, CX + L, CY); g.quadraticCurveTo(CX + wd * 0.3, CY + wd * 0.3, CX, CY + L); g.quadraticCurveTo(CX - wd * 0.3, CY + wd * 0.3, CX - L, CY); g.quadraticCurveTo(CX - wd * 0.3, CY - wd * 0.3, CX, CY - L); g.fill();
+      rgba(0.5); g.lineWidth = 0.6; g.beginPath(); g.moveTo(CX, CY - L * 2.2); g.lineTo(CX, CY + L * 2.2); g.moveTo(CX - L * 2.2, CY); g.lineTo(CX + L * 2.2, CY); g.stroke(); rgba(1);
       var fs = Math.min(10, Math.max(8, 7 * S));
       g.font = fs + "px 'IBM Plex Mono', ui-monospace, monospace";
       g.font = fs + "px 'IBM Plex Mono', ui-monospace, monospace";
